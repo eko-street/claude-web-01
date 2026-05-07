@@ -1,5 +1,4 @@
 import { RootLayout } from '@payloadcms/next/layouts'
-import configPromise from '@/payload.config'
 import { importMap } from './admin/importMap'
 import { serverFunction } from './serverFunction'
 import React from 'react'
@@ -9,6 +8,7 @@ type Args = {
   children: React.ReactNode
 }
 
-export default function Layout({ children }: Args) {
+export default async function Layout({ children }: Args) {
+  const { default: configPromise } = await import('@/payload.config')
   return RootLayout({ config: configPromise, children, importMap, serverFunction })
 }

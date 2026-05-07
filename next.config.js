@@ -6,7 +6,6 @@ const nextConfig = {
   serverExternalPackages: [
     'payload',
     '@payloadcms/db-postgres',
-    '@payloadcms/richtext-lexical',
     '@payloadcms/email-nodemailer',
     'tsx',
   ],
